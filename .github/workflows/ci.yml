@@ -16,3 +16,11 @@ jobs:
 
       - name: Teste
         run: ./scripts/test.sh
+
+      - name: Verificar existencia README
+        run: |
+          if [ ! -f "README.md" ]; then
+            echo "[ERRO] README inexistente!"
+            exit 1;
+          fi
+          echo "REAME encontrado!"
