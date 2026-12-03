@@ -8,10 +8,7 @@
     body { font-family: sans-serif; padding: 20px; background: #0d1117; color: #c9d1d9; max-width: 900px; margin: auto; }
     h1 { border-bottom: 1px solid #30363d; padding-bottom: 10px; }
     .card { background: #161b22; border: 1px solid #30363d; border-radius: 6px; margin-bottom: 20px; }
-    .header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid #30363d; }
-    h2 { margin: 0; font-size: 1rem; font-family: monospace; color: #58a6ff; }
-    button { background: #238636; color: white; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    button:hover { background: #2ea043; }
+    h2 { margin: 0; padding: 10px 16px; font-size: 1rem; font-family: monospace; color: #58a6ff; border-bottom: 1px solid #30363d; }
     pre { padding: 16px; overflow-x: auto; margin: 0; font-size: 14px; line-height: 1.45; }
   </style>
 </head>
@@ -35,8 +32,8 @@
       const card = document.createElement('div');
       card.className = 'card';
       card.innerHTML = `
-          <h2>${pasta}${arquivo}</h2>
-          <pre><code>Carregando...</code></pre>
+        <h2>${pasta}${arquivo}</h2>
+        <pre><code>Carregando...</code></pre>
       `;
       container.appendChild(card);
 
