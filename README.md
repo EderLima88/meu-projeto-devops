@@ -1,5 +1,5 @@
 # Página nos scripts 
-[Clique aqui para vizua0lizar os scripts](https://ederlima88.github.io/meu-projeto-devops/)
+[Clique aqui para vizualizar os scripts](https://ederlima88.github.io/meu-projeto-devops/)
 
 
 # Meu Projeto DevOps
