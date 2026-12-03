@@ -1,4 +1,4 @@
-# Página nos scripts 
+# Página dos scripts 
 [Clique aqui para vizualizar os scripts](https://ederlima88.github.io/meu-projeto-devops/)
 
 
