@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scripts - meu-projeto-devops</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #0d1117; color: #c9d1d9; max-width: 900px; margin: auto; }
+    h1 { border-bottom: 1px solid #30363d; padding-bottom: 10px; }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 6px; margin-bottom: 20px; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid #30363d; }
+    h2 { margin: 0; font-size: 1rem; font-family: monospace; color: #58a6ff; }
+    button { background: #238636; color: white; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    button:hover { background: #2ea043; }
+    pre { padding: 16px; overflow-x: auto; margin: 0; font-size: 14px; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <h1>meu-projeto-devops / scripts</h1>
+  <div id="lista-scripts"></div>
+
+  <script>
+    const pasta = 'scripts/';
+    const scripts = [
+      'build.sh',
+      'deploy.sh',
+      'healthcheck.sh',
+      'pipeline.sh',
+      'test.sh'
+    ];
+
+    const container = document.getElementById('lista-scripts');
+
+    scripts.forEach(arquivo => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="header">
+          <h2>${pasta}${arquivo}</h2>
+          <button onclick="copiarCodigo(this)">Copiar</button>
+        </div>
+        <pre><code>Carregando...</code></pre>
+      `;
+      container.appendChild(card);
+
+      const blocoCodigo = card.querySelector('code');
+
+      fetch('./' + pasta + arquivo)
+        .then(res => {
+          if (!res.ok) throw new Error('Arquivo não encontrado');
+          return res.text();
+        })
+        .then(texto => blocoCodigo.textContent = texto)
+        .catch(err => blocoCodigo.textContent = 'Erro: ' + err.message);
+    });
+
+    function copiarCodigo(botao) {
+      const codigo = botao.closest('.card').querySelector('code').textContent;
+      navigator.clipboard.writeText(codigo);
+      botao.textContent = 'Copiado!';
+      setTimeout(() => botao.textContent = 'Copiar', 2000);
+    }
+  </script>
+</body>
+</html>
