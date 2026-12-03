@@ -35,11 +35,8 @@
       const card = document.createElement('div');
       card.className = 'card';
       card.innerHTML = `
-        <div class="header">
           <h2>${pasta}${arquivo}</h2>
-          <button onclick="copiarCodigo(this)">Copiar</button>
-        </div>
-        <pre><code>Carregando...</code></pre>
+          <pre><code>Carregando...</code></pre>
       `;
       container.appendChild(card);
 
@@ -53,13 +50,6 @@
         .then(texto => blocoCodigo.textContent = texto)
         .catch(err => blocoCodigo.textContent = 'Erro: ' + err.message);
     });
-
-    function copiarCodigo(botao) {
-      const codigo = botao.closest('.card').querySelector('code').textContent;
-      navigator.clipboard.writeText(codigo);
-      botao.textContent = 'Copiado!';
-      setTimeout(() => botao.textContent = 'Copiar', 2000);
-    }
   </script>
 </body>
 </html>
